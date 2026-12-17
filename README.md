@@ -50,16 +50,3 @@ The resulting site is available at
 Targets are rendered from the clean carrier speech and the frozen carrier and reference
 scenes. When the room is copied, the model synthesizes the reference room, so output and target
 are not sample-identical; they should share the same room character.
-
-## Attribution
-
-EARS is described by Richter et al., *EARS: An Anechoic Fullband Speech Dataset Benchmarked
-for Speech Enhancement and Dereverberation*, Interspeech 2024. TAU Urban Acoustic Scenes 2022
-Mobile is described by Heittola et al. for the DCASE 2022 Challenge. WHAM! is described by
-Wichern et al., *WHAM!: Extending Speech Separation to Noisy Environments*, Interspeech 2019.
-FSD50K is described by Fonseca et al., *FSD50K: An Open Dataset of Human-Labeled Sound
-Events*, IEEE/ACM TASLP 2022. The foreground events are FSD50K development clips
-[249938](https://freesound.org/s/249938/) (applause),
-[62940](https://freesound.org/s/62940/) (glass), and
-[133731](https://freesound.org/s/133731/) (motorcycle); each keeps the Creative Commons
-licence shown on its Freesound page.
