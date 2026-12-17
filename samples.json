@@ -1,0 +1,193 @@
+{
+  "scenes": [
+    {
+      "id": "sample-01",
+      "title": "Sample 1: event and background noise",
+      "carrierDescription": "Airport background, applause at ~1.2 s, no room.",
+      "referenceDescription": "Metro background, thin high-pass tone (~1.4 kHz), no event, no room.",
+      "carrier": "audio/sample-01/carrier.wav",
+      "reference": "audio/sample-01/reference.wav",
+      "requests": [
+        {
+          "title": "Remove the event",
+          "note": "Applause gone, airport background stays.",
+          "command": [
+            "keep",
+            "remove",
+            "keep",
+            "keep",
+            "keep"
+          ],
+          "output": "audio/sample-01/remove-foreground__output.wav",
+          "target": "audio/sample-01/remove-foreground__target.wav"
+        },
+        {
+          "title": "Remove the background",
+          "note": "Airport background gone, applause stays.",
+          "command": [
+            "remove",
+            "keep",
+            "keep",
+            "keep",
+            "keep"
+          ],
+          "output": "audio/sample-01/remove-ambient__output.wav",
+          "target": "audio/sample-01/remove-ambient__target.wav"
+        },
+        {
+          "title": "Copy the background",
+          "note": "Airport replaced by the reference's metro background, applause stays.",
+          "command": [
+            "copy",
+            "keep",
+            "keep",
+            "keep",
+            "keep"
+          ],
+          "output": "audio/sample-01/copy-ambient__output.wav",
+          "target": "audio/sample-01/copy-ambient__target.wav"
+        },
+        {
+          "title": "Copy the tone",
+          "note": "Speech and airport/applause take the reference's thin high-pass sound.",
+          "command": [
+            "keep",
+            "keep",
+            "copy",
+            "keep",
+            "keep"
+          ],
+          "output": "audio/sample-01/copy-coloration__output.wav",
+          "target": "audio/sample-01/copy-coloration__target.wav"
+        },
+        {
+          "title": "Copy background and tone",
+          "note": "Metro background and thin tone; applause stays (with the new tone).",
+          "command": [
+            "copy",
+            "keep",
+            "copy",
+            "keep",
+            "keep"
+          ],
+          "output": "audio/sample-01/copy-ambient-coloration__output.wav",
+          "target": "audio/sample-01/copy-ambient-coloration__target.wav"
+        },
+        {
+          "title": "Remove everything additive, copy the tone",
+          "note": "Only clean speech left, with the reference's thin tone.",
+          "command": [
+            "remove",
+            "remove",
+            "copy",
+            "keep",
+            "keep"
+          ],
+          "output": "audio/sample-01/copy-coloration_remove-ambient-foreground__output.wav",
+          "target": "audio/sample-01/copy-coloration_remove-ambient-foreground__target.wav"
+        }
+      ]
+    },
+    {
+      "id": "sample-02",
+      "title": "Sample 2: event, tone and room",
+      "carrierDescription": "Shopping-mall background, breaking glass at ~2.3 s, slight low-pass, large reverberant room (T60 0.9 s).",
+      "referenceDescription": "WHAM! background noise, motorcycle from ~3.0 s, telephone-like band-pass tone (0.8–2.1 kHz), close-talk nearly dry room.",
+      "carrier": "audio/sample-02/carrier.wav",
+      "reference": "audio/sample-02/reference.wav",
+      "requests": [
+        {
+          "title": "Copy the event",
+          "note": "Glass replaced by the reference's motorcycle (at ~3 s); background and room stay.",
+          "command": [
+            "keep",
+            "copy",
+            "keep",
+            "keep",
+            "keep"
+          ],
+          "output": "audio/sample-02/copy-foreground__output.wav",
+          "target": "audio/sample-02/copy-foreground__target.wav"
+        },
+        {
+          "title": "Copy the tone",
+          "note": "Everything sounds telephone-like; content of the scene unchanged.",
+          "command": [
+            "keep",
+            "keep",
+            "copy",
+            "keep",
+            "keep"
+          ],
+          "output": "audio/sample-02/copy-coloration__output.wav",
+          "target": "audio/sample-02/copy-coloration__target.wav"
+        },
+        {
+          "title": "Copy event and tone",
+          "note": "Motorcycle instead of glass, telephone-like tone.",
+          "command": [
+            "keep",
+            "copy",
+            "copy",
+            "keep",
+            "keep"
+          ],
+          "output": "audio/sample-02/copy-foreground-coloration__output.wav",
+          "target": "audio/sample-02/copy-foreground-coloration__target.wav"
+        },
+        {
+          "title": "Copy the room",
+          "note": "Carrier's big reverberant room replaced by the reference's close, nearly dry room. The model synthesizes the copied room, so output and target are not sample-identical: listen for the same room character.",
+          "command": [
+            "keep",
+            "keep",
+            "keep",
+            "copy",
+            "copy"
+          ],
+          "output": "audio/sample-02/copy-early-late__output.wav",
+          "target": "audio/sample-02/copy-early-late__target.wav"
+        },
+        {
+          "title": "Remove the room",
+          "note": "Reverberation removed, mall background and glass stay.",
+          "command": [
+            "keep",
+            "keep",
+            "keep",
+            "remove",
+            "remove"
+          ],
+          "output": "audio/sample-02/remove-early-late__output.wav",
+          "target": "audio/sample-02/remove-early-late__target.wav"
+        },
+        {
+          "title": "Copy everything",
+          "note": "Carrier speech placed in the reference's full scene: its background, motorcycle, telephone tone and close room (synthesized room, as above).",
+          "command": [
+            "copy",
+            "copy",
+            "copy",
+            "copy",
+            "copy"
+          ],
+          "output": "audio/sample-02/copy-all__output.wav",
+          "target": "audio/sample-02/copy-all__target.wav"
+        },
+        {
+          "title": "Remove everything",
+          "note": "Clean, dry speech.",
+          "command": [
+            "remove",
+            "remove",
+            "remove",
+            "remove",
+            "remove"
+          ],
+          "output": "audio/sample-02/remove-all__output.wav",
+          "target": "audio/sample-02/remove-all__target.wav"
+        }
+      ]
+    }
+  ]
+}
